@@ -1,0 +1,6 @@
+(function(root){'use strict';
+const keys=new Set('abathur alarak alexstrasza ana anduin anubarak artanis arthas auriel azmodan blaze brightwing cassia chen chogall chromie deathwing deckard dehaka diablo dva etc falstad fenix gall garrosh gazlowe genji greymane guldan hanzo hogger illidan imperius jaina johanna junkrat kaelthas kelthuzad kerrigan kharazim leoric lili liming lostvikings ltmorales lucio lunara maiev malfurion malganis malthael medivh mei mephisto muradin murky nazeebo nova orphea probius qhira ragnaros raynor rehgar rexxar samuro sgthammer sonya stitches stukov sylvanas tassadar thebutcher thrall tracer tychus tyrael tyrande uther valeera valla varian whitemane xul yrel zagara zarya zeratul zuljin'.split(' '));
+function key(name){let k=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');k=({cho:'chogall',thelostvikings:'lostvikings',butcher:'thebutcher'})[k]||k;return keys.has(k)?k:null}
+function url(name){const k=key(name);return k?'index.php?route=/portraits/'+k+'.png':null}
+const api={key,url};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.NexusPortraits=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
