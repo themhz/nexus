@@ -1,0 +1,5 @@
+library.sqlite3*
+maps/
+portraits/
+config.php
+login-attempts.json

@@ -1,0 +1,3 @@
+<?php
+require __DIR__.'/src/Replay.php';require __DIR__.'/src/Analytics.php';require __DIR__.'/src/Library.php';
+if(PHP_SAPI!=='cli'||$argc!==3){fwrite(STDERR,"Usage: php analyze.php input.StormReplay output.json\n");exit(1);}try{$file=$argv[1];if(!is_file($file)||filesize($file)>MAX_REPLAY)throw new RuntimeException('Invalid replay');$d=analyzeReplay(file_get_contents($file),basename($file));$d['position_heatmap']=extractPositions($d);if(file_put_contents($argv[2],encodeJson($d))===false)throw new RuntimeException('Cannot write output');echo $d['map'].' : '.count($d['players'])." players\n";}catch(Throwable $e){fwrite(STDERR,$e->getMessage()."\n");exit(1);}

@@ -1,0 +1,2 @@
+# Defense in depth only: this directory MUST be outside all document roots.
+Require all denied
