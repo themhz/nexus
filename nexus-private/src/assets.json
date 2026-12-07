@@ -1,0 +1,229 @@
+{
+  "maps": {
+    "alterac-pass": {
+      "name": "Alterac Pass",
+      "sha": "eee38ac44ddeb6d933dddc9f8375ab5225650add",
+      "calibration": [
+        248,
+        215,
+        0.35,
+        1.18,
+        -1.5,
+        1.16
+      ]
+    },
+    "battlefield-of-eternity": {
+      "name": "Battlefield of Eternity",
+      "sha": "2124e90f75dec54670ab51d00bad83313cd90069",
+      "calibration": null
+    },
+    "blackhearts-bay": {
+      "name": "Blackhearts Bay",
+      "sha": "822c0bcbf916ab326c0ca43fc57173f73aba1d5c",
+      "calibration": null
+    },
+    "braxis-holdout": {
+      "name": "Braxis Holdout",
+      "sha": "14844d90230f4dab1cf7571122079446617cf2a2",
+      "calibration": null
+    },
+    "cursed-hollow": {
+      "name": "Cursed Hollow",
+      "sha": "465d09a33cb21415a4cf5a8193d11492f7d9c8bb",
+      "calibration": [
+        248,
+        215,
+        -1,
+        0.98,
+        -0.25,
+        0.84
+      ]
+    },
+    "dragon-shire": {
+      "name": "Dragon Shire",
+      "sha": "14d6ace2cfdc05a967f2f2ce899ac741efe1ccde",
+      "calibration": [
+        248,
+        194,
+        -1.1,
+        1,
+        1.15,
+        0.94
+      ]
+    },
+    "garden-of-terror": {
+      "name": "Garden of Terror",
+      "sha": "790d49381f88d0bbcc886eb0e5b0a03ed792d60f",
+      "calibration": [
+        248,
+        216,
+        -0.5,
+        1.07,
+        3.5,
+        0.74
+      ]
+    },
+    "hanamura-temple": {
+      "name": "Hanamura Temple",
+      "sha": "12a367356152243a5ffe1f310fd6954be439d5c0",
+      "calibration": null
+    },
+    "infernal-shrines": {
+      "name": "Infernal Shrines",
+      "sha": "0ff0e669f09f5d385d96b9bfe0b0c371277dfdfc",
+      "calibration": [
+        248,
+        192,
+        -0.9,
+        1,
+        6.65,
+        0.9
+      ]
+    },
+    "sky-temple": {
+      "name": "Sky Temple",
+      "sha": "e8c62ff62f032e120804f1cfdbbd3db97219bd3e",
+      "calibration": [
+        247,
+        205,
+        -0.25,
+        0.99,
+        5.75,
+        0.9
+      ]
+    },
+    "tomb-of-the-spider-queen": {
+      "name": "Tomb of the Spider Queen",
+      "sha": "5e303610c8b46aa20ce91ba3ade590db9c12657f",
+      "calibration": [
+        247,
+        198,
+        0,
+        1.33,
+        1.5,
+        0.83
+      ]
+    },
+    "towers-of-doom": {
+      "name": "Towers of Doom",
+      "sha": "9b039c16a658655477b1da0b78730055ec0cfdf5",
+      "calibration": [
+        247,
+        181,
+        0,
+        0.96,
+        1,
+        0.91
+      ]
+    },
+    "volskaya-foundry": {
+      "name": "Volskaya Foundry",
+      "sha": "585bba6628cc279d2b195e7da7d133e52044b59f",
+      "calibration": [
+        248,
+        187,
+        -0.05,
+        0.98,
+        -2.8,
+        0.92
+      ]
+    },
+    "warhead-junction": {
+      "name": "Warhead Junction",
+      "sha": "b45e375dc5d57cbc7764c3ff6df1a1ab5a9fe863",
+      "calibration": null
+    }
+  },
+  "heroes": [
+    "abathur",
+    "alarak",
+    "alexstrasza",
+    "ana",
+    "anduin",
+    "anubarak",
+    "artanis",
+    "arthas",
+    "auriel",
+    "azmodan",
+    "blaze",
+    "brightwing",
+    "cassia",
+    "chen",
+    "chogall",
+    "chromie",
+    "deathwing",
+    "deckard",
+    "dehaka",
+    "diablo",
+    "dva",
+    "etc",
+    "falstad",
+    "fenix",
+    "gall",
+    "garrosh",
+    "gazlowe",
+    "genji",
+    "greymane",
+    "guldan",
+    "hanzo",
+    "hogger",
+    "illidan",
+    "imperius",
+    "jaina",
+    "johanna",
+    "junkrat",
+    "kaelthas",
+    "kelthuzad",
+    "kerrigan",
+    "kharazim",
+    "leoric",
+    "lili",
+    "liming",
+    "lostvikings",
+    "ltmorales",
+    "lucio",
+    "lunara",
+    "maiev",
+    "malfurion",
+    "malganis",
+    "malthael",
+    "medivh",
+    "mei",
+    "mephisto",
+    "muradin",
+    "murky",
+    "nazeebo",
+    "nova",
+    "orphea",
+    "probius",
+    "qhira",
+    "ragnaros",
+    "raynor",
+    "rehgar",
+    "rexxar",
+    "samuro",
+    "sgthammer",
+    "sonya",
+    "stitches",
+    "stukov",
+    "sylvanas",
+    "tassadar",
+    "thebutcher",
+    "thrall",
+    "tracer",
+    "tychus",
+    "tyrael",
+    "tyrande",
+    "uther",
+    "valeera",
+    "valla",
+    "varian",
+    "whitemane",
+    "xul",
+    "yrel",
+    "zagara",
+    "zarya",
+    "zeratul",
+    "zuljin"
+  ]
+}
