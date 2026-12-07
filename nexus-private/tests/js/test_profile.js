@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const P=require(process.argv[2]||'../../../public_html/player-profile.js');
+const accounts=[{key:'toon:one',name:'same'},{key:'toon:two',name:'same'},{key:'tag:name#123'},{key:'match:abc:4'}];
+assert.equal(P.findAccount(accounts,{name:'same',toon_handle:'two'},'abc'),accounts[1]);
+assert.equal(P.findAccount(accounts,{name:'same',toon_handle:'missing',battle_tag:'Name#123'},'abc'),null);
+assert.equal(P.findAccount(accounts,{battle_tag:'Name#123'},'abc'),accounts[2]);
+assert.equal(P.findAccount(accounts,{name:'same',id:4},'abc'),accounts[3]);
+assert.equal(P.findAccount(accounts,{name:'same',id:9},'abc'),null);
+const ms=[{hero:'Nova',result:1,seconds:60,played_at:'2026-12-01',score:{HeroDamage:100,Deaths:0}},{hero:'Nova',result:2,seconds:180,played_at:'2026-12-02',score:{HeroDamage:500,Deaths:3}},{hero:'Genji',result:0,seconds:120,score:{HeroDamage:null}}];
+let s=P.summarize(ms);assert.deepEqual([s.games,s.wins,s.losses,s.unknown,s.winRate],[3,1,1,1,50]);assert.deepEqual(s.metric('HeroDamage'),{value:300,n:2});assert.deepEqual(s.rate('HeroDamage'),{value:150,n:2});assert.deepEqual(s.metric('Deaths'),{value:1.5,n:2});assert.deepEqual(s.metric('Healing'),{value:null,n:0});assert.equal(P.summarize([]).winRate,null);assert.equal(P.recent(ms)[0],ms[1]);assert.equal(P.recent(ms)[2],ms[2]);assert.equal(P.heroes(ms)[0].hero,'Nova');assert.equal(P.heroes(ms)[0].games,2);console.log('PASS: verified identity, missing data, zero values, weighted rate, results, chronological order, hero pool');

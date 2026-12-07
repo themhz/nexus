@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),{build,rules}=require('../../../public_html/teamfights');
+const players=[1,2,3,4,5,6].map(id=>({id,team:id<=3?1:2}));
+const d=(seconds,victim,participants,x=10,y=10)=>({seconds,victim,participants,x,y});
+const s=(seconds,type,integers=[],fixed=[],strings=[])=>({seconds,type,integers,fixed,strings});
+const fixture={players,game_seconds:200,deaths:[d(10,1,[4,5,5,2]),d(12,2,[4,6],12),d(13,3,[4,5],100),d(14,4,[1,2],100),d(100,5,[1,2]),d(101,6,[1,2],null),d(110,6,[1,2],80)],stat_events:[s(11,'JungleCampCapture',[],[['TeamID',2]]),s(15,'Punisher Killed',[['Owning Team of Punisher',2]]),s(17,'TownStructureDeath',[['KillingPlayer',1]]),s(18,'Infernal Shrine Captured',[['Winning Team',1]]),s(80,'JungleCampCapture',[],[['TeamID',1]])]};
+let m=build(fixture);assert.equal(m.fights.length,2);assert.equal(m.recordedDeaths,7);assert.equal(m.locatedDeaths,6);assert.equal(m.clusteredDeaths,4);let [a,b]=m.fights;assert.equal(a.winner,2);assert.equal(b.winner,null);assert.equal(a.members.find(p=>p.id===5).credits,1);assert.equal(a.members.find(p=>p.id===2).credits,0);assert.equal(a.during.length,1);assert.equal(a.after.length,0);assert.deepEqual(b.after.map(e=>e.team),[1,1]);assert.equal(b.after[0].kind,'Structure');
+assert.equal(build({...fixture,deaths:[d(1,1,[4,5,6])]}).fights.length,0);
+assert.equal(build({...fixture,deaths:[d(1,1,[4,5]),d(2,2,[4,5],40),d(3,3,[4,5],70)]}).clusteredDeaths,2);
+assert.equal(build({...fixture,deaths:[d(1,1,[4,5]),d(17,2,[4,5])]}).fights.length,0);
+if(process.argv[2]){const data=JSON.parse(fs.readFileSync(process.argv[2]));m=build(data);assert.equal(m.fights.length,18);assert.equal(m.clusteredDeaths,49);assert.equal(m.recordedDeaths,70);assert.equal(new Set(m.fights.flatMap(f=>f.deaths)).size,m.clusteredDeaths);for(const f of m.fights){assert.equal(f.losses[1]+f.losses[2],f.deaths.length);assert.ok(f.end-f.start<=rules.span);assert.ok(f.members.length>=rules.minPlayers);for(const d of f.deaths)for(const e of f.deaths)assert.ok(Math.hypot(d.x-e.x,d.y-e.y)<=rules.radius);assert.ok(f.after.every(e=>e.time>f.end&&e.time<=f.end+rules.aftermath));}console.log('Real replay:',m.fights.length,'candidates;',m.clusteredDeaths,'deaths;', [1,2,null].map(t=>m.fights.filter(f=>f.winner===t).length));}
+console.log('Teamfight tests passed');
